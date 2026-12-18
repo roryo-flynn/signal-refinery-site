@@ -124,9 +124,9 @@ a:hover, a:focus-visible { color: var(--accent); }
 }
 .contact .name { font-weight: 700; }
 .contact .muted { color: var(--muted); }
-.contact .sep, .contact .break { display: none; }
+.contact .sep { display: none; }
 
-/* Phones: vertical image, whole page on one screen, contact on two lines. */
+/* Phones: vertical image, whole page on one screen, contact on three lines. */
 @media (max-width: 640px) {
   :root { --gap: clamp(20px, 4svh, 36px); }
 
@@ -150,15 +150,12 @@ a:hover, a:focus-visible { color: var(--accent); }
     object-position: left center;
   }
 
+  /* Three lines: name / Analytics · Data · AI / email. City hidden. */
   .contact {
     margin-top: 0;
     padding: 0 0 max(16px, env(safe-area-inset-bottom));
-    flex-direction: row;
-    flex-wrap: wrap;
-    column-gap: 0.6em;
-    row-gap: 2px;
+    gap: 2px;
     font-size: 12px;
   }
-  .contact .sep { display: inline; color: var(--muted); }
-  .contact .break { display: block; flex-basis: 100%; height: 0; }
+  .contact .city { display: none; }
 }
