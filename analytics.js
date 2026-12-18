@@ -2,7 +2,7 @@
 // The Measurement ID below is the ONLY place it needs to be set. Get it from
 // GA4 -> Admin -> Data streams -> signalrefinery.co (looks like G-XXXXXXXXXX).
 (() => {
-  const MEASUREMENT_ID = 'G-3TWCMS3NW2';
+  const MEASUREMENT_ID = 'G-KDTL6DZ7NC';
 
   // Custom events for any page: srTrack('case_study_view', { slug: 'example' }).
   // Safe to call even when analytics is not configured or not loaded.
