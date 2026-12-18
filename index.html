@@ -18,12 +18,36 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&amp;display=swap" rel="stylesheet" />
+    <!-- Colour scheme: saved choice, else dark. Runs before paint to avoid a flash. -->
+    <script>
+      (() => {
+        const root = document.documentElement;
+        try {
+          const saved = localStorage.getItem('sr-theme');
+          if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+        } catch (e) {}
+        document.addEventListener('DOMContentLoaded', () => {
+          const meta = document.querySelector('meta[name="theme-color"]');
+          const toggle = document.getElementById('theme-toggle');
+          if (!meta || !toggle) return;
+          meta.content = root.dataset.theme === 'light' ? '#eef1f2' : '#0f1110';
+          toggle.addEventListener('click', () => {
+            const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+            root.dataset.theme = next;
+            meta.content = next === 'light' ? '#eef1f2' : '#0f1110';
+            try { localStorage.setItem('sr-theme', next); } catch (e) {}
+          });
+        });
+      })();
+    </script>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <div class="page">
       <main class="stage">
-        <h1 class="mark">SIGNAL<br />REFINERY</h1>
+        <h1 class="mark">
+          <button type="button" id="theme-toggle" title="Switch between dark and light">SIGNAL<br />REFINERY</button>
+        </h1>
 
         <p class="sequence" aria-label="Data, signal, insight, action">
           <span>data</span><span class="arrow" aria-hidden="true">→</span>

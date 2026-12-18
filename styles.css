@@ -61,6 +61,20 @@ a:hover, a:focus-visible { color: var(--accent); }
   letter-spacing: -0.045em;
 }
 
+/* The wordmark is also the dark/light switch: no extra chrome on the page.
+   Cursor + tooltip are the only affordance. Keyboard focus shows a ring. */
+.mark button {
+  all: unset;
+  display: block;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mark button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0.05em;
+}
+
 .sequence {
   margin: clamp(10px, 1.8vh, 20px) 0 0;
   padding-left: 0.25em;

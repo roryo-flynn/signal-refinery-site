@@ -2,20 +2,21 @@ SIGNAL REFINERY — STATIC SITE
 
 Files
   index.html      the page (served at https://signalrefinery.co/)
-  index_light.html  the same page in the light colour scheme
-                    (served at https://signalrefinery.co/index_light.html)
   styles.css      layout and colours
   images/         the Ripple image (desktop + mobile, dark + light) as SVG
   analytics.js    Google Analytics 4 (Measurement ID set inside this file)
   favicon.svg, robots.txt, sitemap.xml, CNAME (signalrefinery.co)
 
 Colour scheme
-  In index.html, the <html> tag has data-theme="dark".
-  Change it to data-theme="light" for the original light-grey colours.
-  (Optionally also change <meta name="theme-color"> to #eef1f2 for light.)
-  index_light.html is the light version. It is not linked from index.html;
-  reach it directly at /index_light.html. To make light the default, either
-  switch data-theme in index.html, or swap the two files before pushing.
+  Dark by default. The wordmark ("SIGNAL REFINERY") is the dark/light switch:
+  click it to flip data-theme on <html> and swap the ripple image. The choice
+  is remembered in localStorage ("sr-theme") and restored before first paint.
+  It is deliberately undiscoverable: cursor pointer plus a title tooltip are
+  the only cues; keyboard focus shows a ring.
+  Markup: <button id="theme-toggle"> inside <h1 class="mark"> in index.html.
+  Script: the inline <script> in <head> (pre-paint restore + click wiring).
+  CSS: the --bg/--ink/--muted/--accent variables in styles.css. For a different
+  first-visit default, change data-theme="dark" on <html> in index.html.
 
 GitHub Pages
   Deployed from the main branch, / (root). Custom domain: signalrefinery.co.
@@ -33,7 +34,7 @@ Google Analytics (GA4)
   Verify: GA4 -> Reports -> Realtime (visit the site) or the Google tag
   Assistant browser extension.
 
-  analytics.js is loaded by index.html and index_light.html. It also sends a
+  analytics.js is loaded by index.html. It also sends a
   "contact_click" event when the hello@signalrefinery.co link is clicked.
   Until a real ID is pasted in, analytics.js does nothing.
 
