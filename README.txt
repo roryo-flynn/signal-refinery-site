@@ -1,7 +1,9 @@
 SIGNAL REFINERY — STATIC SITE
 
 Files
-  index.html      the page
+  index.html      the page (served at https://signalrefinery.co/)
+  index_light.html  the same page in the light colour scheme
+                    (served at https://signalrefinery.co/index_light.html)
   styles.css      layout and colours
   images/         the Ripple image (desktop + mobile, dark + light) as SVG
   analytics.js    Google Analytics 4 (Measurement ID set inside this file)
@@ -11,6 +13,9 @@ Colour scheme
   In index.html, the <html> tag has data-theme="dark".
   Change it to data-theme="light" for the original light-grey colours.
   (Optionally also change <meta name="theme-color"> to #eef1f2 for light.)
+  index_light.html is the light version. It is not linked from index.html;
+  reach it directly at /index_light.html. To make light the default, either
+  switch data-theme in index.html, or swap the two files before pushing.
 
 GitHub Pages
   Deployed from the main branch, / (root). Custom domain: signalrefinery.co.
