@@ -36,6 +36,7 @@
             root.dataset.theme = next;
             meta.content = next === 'light' ? '#eef1f2' : '#0f1110';
             try { localStorage.setItem('sr-theme', next); } catch (e) {}
+            if (typeof window.srTrack === 'function') window.srTrack('theme_toggle', { theme: next });
           });
         });
       })();
